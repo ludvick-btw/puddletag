@@ -3807,6 +3807,10 @@ Egte: {}</translation>
         <translation>Volgorde om afgelaaide albums mee te soort:</translation>
     </message>
     <message>
+        <source>Default &amp;fields to write, for sources with an empty Fields box:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>User-Agent to send when accessing web sites.</source>
         <translation type="unfinished"></translation>
     </message>

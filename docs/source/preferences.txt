@@ -208,6 +208,10 @@ Sort retrieved albums using order
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Will sort the retrieved album by the order listed. Use the dialog brought up by clicking 'Edit' to bring up an editor for the sort options. You can change the order dynamically by right clicking on the header of the Tag Sources dialog's album list and choosing from the sort options you defined.
 
+Default fields to write
+^^^^^^^^^^^^^^^^^^^^^^^
+The fields every tag source writes when its own **Fields** box in the Tag Sources dialog is empty, as a comma-separated list, eg. **artist, album, title, track, year**. As in the Fields box, a list that starts with a tilde (~) writes all fields but those listed. The Fields box shows this list greyed out while it's empty; a source whose Fields box is filled in writes its own fields. Leave it empty to write all fields, as before.
+
 User-Agent:
 ^^^^^^^^^^^
 The User-Agent puddletag sends to the web sites its tag sources read (MusicBrainz, AcoustID, Discogs, FreeDB, Mp3tag's tag sources). The default names puddletag, its version and its address, as MusicBrainz asks of every program; leave it empty for the default.

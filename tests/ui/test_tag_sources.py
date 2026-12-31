@@ -549,6 +549,43 @@ def test_update_empty_fields_only_with_exact_matches(mainwin, make_audio, tmp_pa
     qtbot.waitUntil(lambda: previews(mainwin) == [{}, {'title': 'E1'}, {'title': 'E2'}])
 
 
+def set_default_fields(user, text):
+    """Types the default fields into Preferences' Tag Sources page."""
+    dialog = user.open_preferences('Tag Sources')
+    line = dialog.stack.currentWidget()._defaultFields
+    user.click(line)
+    line.selectAll()
+    user.type(text)
+    user.close_preferences(dialog)
+
+
+def test_default_fields_for_a_source_with_an_empty_fields_box(mainwin, make_audio, tmp_path, qtbot, user):
+    # Preferences' Tag Sources page: "Default fields to write, for sources
+    # with an empty Fields box". Synthetic album and tracks.
+    window, paths = load(mainwin, make_audio, tmp_path, qtbot, user)
+    with_genre(the_source())
+    set_default_fields(user, 'title, genre')
+    [label] = [label for label in window.findChildren(QLabel) if label.text() == '&Fields']
+    assert label.buddy().text() == ''
+    assert label.buddy().placeholderText() == 'title, genre'
+    search(user, qtbot, window)
+    click_album(user, window, 'Alpha')
+    expected = [{'genre': 'Pop', 'title': title} for title in ('One', 'Two', 'Three')]
+    qtbot.waitUntil(lambda: previews(mainwin) == expected)
+
+
+def test_a_sources_fields_box_wins_over_the_default_fields(mainwin, make_audio, tmp_path, qtbot, user):
+    # As above, but the source's own Fields box is filled in. Synthetic
+    # album and tracks.
+    window, paths = load(mainwin, make_audio, tmp_path, qtbot, user)
+    with_genre(the_source())
+    set_default_fields(user, 'title, genre')
+    type_fields(user, window, 'genre')
+    search(user, qtbot, window)
+    click_album(user, window, 'Alpha')
+    qtbot.waitUntil(lambda: previews(mainwin) == [{'genre': 'Pop'}] * 3)
+
+
 def test_fields_box_retrieves_only_the_cover(mainwin, make_audio, tmp_path, qtbot, user):
     # "Enter a comma separated list of fields to retrieve only those field"
     # (tut4.txt) and the Fields box's tooltip: "Eg ~composer, __image will

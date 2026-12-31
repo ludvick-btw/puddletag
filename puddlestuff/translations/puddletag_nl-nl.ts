@@ -3810,6 +3810,10 @@ Echt: {}</translation>
         <translation type="unfinished">Ontvangen albums sorteren op deze volgorde:</translation>
     </message>
     <message>
+        <source>Default &amp;fields to write, for sources with an empty Fields box:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>User-Agent to send when accessing web sites.</source>
         <translation type="unfinished">User Agent voor het bezoeken van websites.</translation>
     </message>

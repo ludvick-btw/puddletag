@@ -3839,6 +3839,10 @@ Vero: {}</translation>
         <translation>Riordina Albums recuperati usando l&apos;ordine:</translation>
     </message>
     <message>
+        <source>Default &amp;fields to write, for sources with an empty Fields box:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>User-Agent to send when accessing web sites.</source>
         <translation>User-Agent per l&apos;accesso ai siti web.</translation>
     </message>

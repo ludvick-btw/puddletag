@@ -3826,6 +3826,10 @@ Skutečný: {}</translation>
         <translation type="unfinished">Třídit získaná alba na základě následujícího pořadí:</translation>
     </message>
     <message>
+        <source>Default &amp;fields to write, for sources with an empty Fields box:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>User-Agent to send when accessing web sites.</source>
         <translation type="unfinished">Rozpoznání uživatele používané pro připojení se k internetovým stránkám.</translation>
     </message>

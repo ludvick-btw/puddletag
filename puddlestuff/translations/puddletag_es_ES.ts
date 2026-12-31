@@ -3818,6 +3818,10 @@ Para un álbum deje sin nada la parte de artista (&lt;b&gt;;Resurrection&lt;/b&g
         <translation>Ordenar álbumes obtenidos usando orden:</translation>
     </message>
     <message>
+        <source>Default &amp;fields to write, for sources with an empty Fields box:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>User-Agent to send when accessing web sites.</source>
         <translation>User-Agent para acceder al sitios web.</translation>
     </message>

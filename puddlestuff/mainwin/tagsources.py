@@ -168,6 +168,15 @@ def split_strip(stringlist):
     return [[field.strip() for field in s.split(',')] for s in stringlist]
 
 
+def split_fields(text):
+    """The fields in a comma-separated list, without empty entries.
+
+    >>> split_fields('artist, , title')
+    ['artist', 'title']
+    """
+    return [_f for _f in [z.strip() for z in str(text).split(',')] if _f]
+
+
 class FieldsEdit(QWidget):
     fieldsChanged = pyqtSignal(list, name='fieldsChanged')
 
@@ -199,11 +208,11 @@ class FieldsEdit(QWidget):
         QWidget.setToolTip(self, value)
         self._text.setToolTip(value)
 
+    def setPlaceholderText(self, text):
+        self._text.setPlaceholderText(text)
+
     def tags(self, text=None):
-        if not text:
-            return [_f for _f in [z.strip() for z in str(self._text.text()).split(',')] if _f]
-        else:
-            return [_f for _f in [z.strip() for z in str(text).split(',')] if _f]
+        return split_fields(text if text else self._text.text())
 
 
 class SimpleDialog(QDialog):
@@ -395,6 +404,13 @@ class SettingsDialog(QWidget):
         editoptions = QPushButton(translate('Defaults', '&Edit'))
         editoptions.clicked.connect(self._editOptions)
 
+        fields_label = QLabel(
+            translate('Tag Sources', 'Default &fields to write, for sources with an empty Fields box:')
+        )
+        self._defaultFields = QLineEdit()
+        self._defaultFields.setToolTip(FIELDLIST_TIP)
+        fields_label.setBuddy(self._defaultFields)
+
         ua_label = QLabel(translate('Tag Sources', 'User-Agent to send when accessing web sites.'))
         self._ua = QTextEdit()
 
@@ -455,6 +471,9 @@ class SettingsDialog(QWidget):
         sortbox.addWidget(editoptions)
         vbox.addLayout(sortbox)
 
+        vbox.addWidget(fields_label)
+        vbox.addWidget(self._defaultFields)
+
         vbox.addWidget(ua_label)
         vbox.addWidget(self._ua)
 
@@ -498,6 +517,9 @@ class SettingsDialog(QWidget):
         useragent = str(self._ua.toPlainText())
         set_useragent(useragent)
 
+        default_fields = split_fields(self._defaultFields.text())
+        control.setDefaultFields(default_fields)
+
         listbox.jfdi = self.jfdi.isChecked()
         listbox.matchFields = [z.strip() for z in str(self.matchFields.text()).split(',')]
         listbox.albumBound = self.albumBound.value() / 100.0
@@ -514,6 +536,7 @@ class SettingsDialog(QWidget):
         set_value('track_bound', self.trackBound.value())
         set_value('jfdi', listbox.jfdi)
         set_value('match_fields', listbox.matchFields)
+        set_value('default_fields', default_fields)
 
     def loadSettings(self):
         cparser = PuddleConfig(os.path.join(CONFIGDIR, 'tagsources.conf'))
@@ -541,6 +564,8 @@ class SettingsDialog(QWidget):
         fields = cparser.get('tagsources', 'match_fields', ['artist', 'title'])
         fields = ', '.join(z.strip() for z in fields)
         self.matchFields.setText(fields)
+
+        self._defaultFields.setText(', '.join(cparser.get('tagsources', 'default_fields', [])))
 
     def _editOptions(self):
         text = self._sortoptions.itemText
@@ -660,6 +685,7 @@ class MainWin(QWidget):
 
         self.curSource = self.__sources[0]
         self.__sourceFields = [[] for z in self.__sources]
+        self.__defaultFields = []
 
         ##################################################################
         # Add widgets to the window
@@ -789,8 +815,15 @@ class MainWin(QWidget):
             cparser.set(name, saved_name(section), value)
 
     def __changeFields(self, fields):
-        self.listbox.tagsToWrite = fields
+        # A source with an empty Fields box writes the default fields.
+        self.listbox.tagsToWrite = fields or self.__defaultFields
         self.__sourceFields[self.sourcelist.currentIndex()] = fields
+
+    def setDefaultFields(self, fields):
+        """The fields written by every source whose Fields box is empty."""
+        self.__defaultFields = list(fields)
+        self.__fieldsEdit.setPlaceholderText(', '.join(self.__defaultFields))
+        self.__changeFields(self.__fieldsEdit.tags())
 
     def changeSource(self, index):
         self.curSource = self.__sources[index]
@@ -895,6 +928,7 @@ class MainWin(QWidget):
         self.listbox.trackBound = get('track_bound', 80, True) / 100.0
         self.listbox.jfdi = bool(get('jfdi', True, True))
         self.listbox.matchFields = get('match_fields', ['artist', 'title'])
+        self.setDefaultFields(get('default_fields', []))
 
     def setResults(self, retval):
         self.searchButton.setEnabled(True)

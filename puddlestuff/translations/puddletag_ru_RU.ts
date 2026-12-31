@@ -3823,6 +3823,10 @@ Real: {}</source>
         <translation type="unfinished">Сортировать полученные альбомы, используя порядок:</translation>
     </message>
     <message>
+        <source>Default &amp;fields to write, for sources with an empty Fields box:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>User-Agent to send when accessing web sites.</source>
         <translation type="unfinished">Юзер-агент для доступа к веб-сайтам.</translation>
     </message>

@@ -3813,6 +3813,10 @@ Tatsächlich: {}</translation>
         <translation type="unfinished">Alben anhand folgender Reihenfolge sortieren:</translation>
     </message>
     <message>
+        <source>Default &amp;fields to write, for sources with an empty Fields box:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>User-Agent to send when accessing web sites.</source>
         <translation type="unfinished">Benutzerkennung beim Websitenzugriff.</translation>
     </message>

@@ -15,6 +15,10 @@ announces each new release.
 
 ### Added
 
+- Edit → Preferences → Tag Sources → **Default fields to write**: one
+  list of fields, eg. `artist, album, title, track, year`, for every tag
+  source whose own **Fields** box is empty, instead of typing it into
+  each source's Fields box. The Fields box shows it greyed out.
 - WAV files open and save, with an ID3 tag as in AIFF files: most
   players read it, some don't. The LIST INFO fields some programs
   write instead aren't shown, and stay as they are. A folder you

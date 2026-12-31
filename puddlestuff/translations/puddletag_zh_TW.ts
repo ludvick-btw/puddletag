@@ -3803,6 +3803,10 @@ Real: {}</source>
         <translation>已取得專輯的排序方式：</translation>
     </message>
     <message>
+        <source>Default &amp;fields to write, for sources with an empty Fields box:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>User-Agent to send when accessing web sites.</source>
         <translation>存取網站時傳送的 User-Agent。</translation>
     </message>
